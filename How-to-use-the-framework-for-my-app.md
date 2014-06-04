@@ -18,6 +18,9 @@ The simplest method of using Connichiwa is to add the xcode project as a "framew
 3. Switch to the "Build Phases" tab
 4. Add `Connichiwa` as a target dependency (the one with the little library next to it)
 5. Add `libConnichiwa.a` to the "Link Binary With Libraries" Phase
+6. Click the arrow next to the Connichiwa project in your Frameworks folder, then click the arrow next to the "Products" folder
+7. Drag `ConnichiwaResources.bundle` into the "Copy Bundle Resources" phase
+6. Do the exact same thing with Nodelike, found in the "Nodelike" folder of Connichiwa: Drag `Nodelike.xcodeproj` into "Frameworks", add `Nodelike` to the dependencies, add `libNodelike.a` to the linked binaries and add `NodelikeResources.bundle` to "Copy Bundle Resources"
 
 You are all set up!
 
