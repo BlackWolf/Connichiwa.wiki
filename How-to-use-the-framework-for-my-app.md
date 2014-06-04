@@ -1,14 +1,28 @@
 Using the framework in your application is fairly easy. 
 
-As of now, Connichiwa is a pure iOS framework, so you need an iOS application in Xcode ready. Then, clone the Connichiwa git repository using `git clone`
+As of now, Connichiwa is a pure iOS framework, so you need an iOS application in Xcode ready. 
+
+### Clone Connichiwa
+`git clone git@github.com:BlackWolf/Connichiwa.git` ;-)
 
 ### Download Dependencies
-Connichiwa needs Nodelike in order to run. Luckily, I added Nodelike as a submodule to the repository, so downloading it can be done easily by issueing the following commands in the Connichiwa directory:
+Connichiwa needs Nodelike in order to run. Therefore, I added Nodelike as a submodule to the repository, so downloading it can be done easily by issueing the following commands in the Connichiwa directory:
 
     git submodule update --init --recursive
 
-### Build Connichiwa
-If you want to make changes to Connichiwa (or Nodelike, for that matter) you can do so now by just opening their xcode projects and start coding. If you want to use them as-is, you have to build the necessary files:
+### Use Connichiwa
+The simplest method of using Connichiwa is to add the xcode project as a "framework" to your project:
+
+1. Drag the `Connichiwa.xcodeproj` file to the "Frameworks" folder of your project in the Xcode navigator (left sidebar)
+2. Click on your project in the navigator
+3. Switch to the "Build Phases" tab
+4. Add `Connichiwa` as a target dependency (the one with the little library next to it)
+5. Add `libConnichiwa.a` to the "Link Binary With Libraries" Phase
+
+You are all set up!
+
+### Using the framework only
+Instead of using the entire project as a framework you can cleanly add Connichiwa as a library. In my opinion it's the cleaner way if you want to use Connichiwa as-is, but it's also more work:
 
 1. Open the Connichiwa project
 2. Build the "Connichiwa Fat Binary" target by justing pressing the Play button
@@ -23,9 +37,6 @@ You have now added the framework and the needed resources for Connichiwa to your
 2. Select the "Build Phases" tab
 3. Drag `ConnichiwaResources.bundle` from the "ProjectNameResources" folder to the "Copy Bundle Resources" phase
 
-All done!
-
-### Build Nodelike
-Do the exact same steps as you just did with Connichiwa, but with Nodelike. This is needed because Connichiwa depends on Nodelike - it will not run without it. Nodelike is found in the `Nodelike` subfolder of the main repository folder. The naming is the same as with Connichiwa - `Nodelike.framework` and `NodelikeResources.bundle`.
+Connichiwa.framework is now part of your project. Unfortunately, you have to repeat this process with Nodelike as well in order for the framework to work.`.
 
 **NOTE**: In the future, I will offer the .framework and .bundle files directly so you can just download them. For now, you have to build them yourself ;-)
