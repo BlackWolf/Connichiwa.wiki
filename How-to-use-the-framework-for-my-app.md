@@ -1,9 +1,9 @@
 Using the framework in your application is fairly easy. 
 
-As of now, Connichiwa is a pure iOS framework, so you need a Mac and Xcode ready. Clone the git repository. You can then download the submodules (dependencies that are already deployed with Connichiwa) by using:
+As of now, Connichiwa is a pure iOS framework, so you need an iOS application in Xcode ready. Clone the git repository. You can then download the submodules (dependencies that are already deployed with Connichiwa) by using:
 
-`git submodule init` 
-`git submodule update`
+    git submodule init
+    git submodule update
 
 This will pull down the dependencies. For now, this is just Nodelike, which will be pulled into the Nodelike directory.
 
