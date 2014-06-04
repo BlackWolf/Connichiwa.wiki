@@ -21,7 +21,7 @@ The simplest method of using Connichiwa is to add the xcode project as a "framew
 
 You are all set up!
 
-### Using the framework only
+### Alternative: Using `Connichiwa.framework`
 Instead of using the entire project as a framework you can cleanly add Connichiwa as a library. In my opinion it's the cleaner way if you want to use Connichiwa as-is, but it's also more work:
 
 1. Open the Connichiwa project
