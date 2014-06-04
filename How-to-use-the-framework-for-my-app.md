@@ -31,4 +31,7 @@ Connichiwa.framework is now part of your project.
 ### Include Nodelike
 Unfortunately, I cannot deliver Nodelike directly within the Connichiwa framework. Therefore, perform the same steps as you did in the previous section for Connichiwa, but this time for the Nodelike project found in the Nodelike folder of the Connichiwa repo.
 
+### Include System Frameworks
+As a final step there is one system framework that your app needs to include: Again, go to the "Build Phases" of your application and add `JavaScriptCore.framework` to the "Link Binary With Libraries" phase.
+
 **NOTE**: In the future, I will offer the .framework and .bundle files directly so you can just download them. For now, you have to build them yourself ;-)
