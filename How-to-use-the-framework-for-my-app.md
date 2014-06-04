@@ -5,8 +5,7 @@ As of now, Connichiwa is a pure iOS framework, so you need an iOS application in
 ### Download Dependencies
 Connichiwa needs Nodelike in order to run. Luckily, I added Nodelike as a submodule to the repository, so downloading it can be done easily by issueing the following commands in the Connichiwa directory:
 
-    git submodule init
-    git submodule update
+    git submodule update --init --recursive
 
 ### Build Connichiwa
 If you want to make changes to Connichiwa (or Nodelike, for that matter) you can do so now by just opening their xcode projects and start coding. If you want to use them as-is, you have to build the necessary files:
