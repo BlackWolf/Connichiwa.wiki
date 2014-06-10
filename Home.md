@@ -1,3 +1,4 @@
 Welcome to the Connichiwa wiki!
 
-[[How to use the framework for my app]]
+[[Getting Started: Add Connichiwa to iOS Application]]
+[[Getting Started: Preparing Web Application for Connichiwa]]
