@@ -29,7 +29,6 @@ As a last step, you need to include the necessary iOS Frameworks that Connichiwa
 1. Select the project at the top of your Project navigator
 2. Select the `Build Phases` tab
 3. Expand the `Link Binary With Libraries` phase
-4. Click +
-5. Search for and add `JavaScriptCore.framework`, `CoreBluetooth.framework` and `CoreLocation.framework`
+4. Search for and add `JavaScriptCore.framework`, `CoreBluetooth.framework` and `CoreLocation.framework`
 
 Done!
