@@ -7,7 +7,7 @@ In order to run an application with Connichiwa, you need the following:
 Please note that we are actively working on removing the Apple dependencies. If you are not a a Mac user, please check back in a few weeks.
 
 # Get the example project
-The easiest way to create a Connichiwa application is to use the example project we provide. 
+The easiest way to create a Connichiwa application is to use the example project we provide. It is a single-view iPhone and iPad application with a fullscreen webview that displays Connichiwa. All you have to do is download it, add your web application and deploy it on an iOS device:
 
 # Start developing!
 
