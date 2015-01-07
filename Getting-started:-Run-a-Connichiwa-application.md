@@ -6,10 +6,13 @@ In order to run an application with Connichiwa, you need the following:
 
 Please note that we are actively working on removing the Apple dependencies. If you are not a a Mac user, please check back in a few weeks.
 
-# Method 1: Use the example project
+# Get the example project
 The easiest way to create a Connichiwa application is to use the example project we provide. 
 
-# Method 2: Build the Framework yourself
+# Start developing!
+
+
+# Alternative Method: Build the Framework yourself
 If you want more control you can build the framework by yourself. This allows you to make changes to the framework's source code. This way, you can also include the framework into your project so that an update of the framework is automatically reflected in your project.
 
 ## Build the Connichiwa Framework
