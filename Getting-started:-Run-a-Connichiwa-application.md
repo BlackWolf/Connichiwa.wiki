@@ -10,3 +10,6 @@ Please note that we are actively working on removing the Apple dependencies. If 
 The easiest way to create a Connichiwa application is to use the example project we provide. 
 
 # Start developing!
+
+### Don't want the example project?
+If you want more control and build the Framework by yourself (without using the example project) check out [[Building Connichiwa from Source]]
