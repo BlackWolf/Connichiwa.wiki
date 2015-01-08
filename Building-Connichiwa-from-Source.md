@@ -3,7 +3,7 @@ If you want more control you can build the framework by yourself. This allows yo
 ### Build the Connichiwa Framework
 1. Download Connichiwa from the [Project Page](https://github.com/BlackWolf/Connichiwa) or clone it and all submodules:
 
-    git clone https://github.com/BlackWolf/Connichiwa.git --recursive
+`git clone https://github.com/BlackWolf/Connichiwa.git --recursive`
 
 2. Open `Connichiwa.xcodeproj`
 3. Make sure "Connichiwa Fat Binary" is selected as the current target at the top
