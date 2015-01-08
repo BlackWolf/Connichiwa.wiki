@@ -31,7 +31,7 @@ Connichiwa.on("deviceLost", function(device) {
 });
 ```
 
-`Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events have a single parameter: A `CWDevice` object, see [[the short API Documentation]] for details. 
+`Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events have a single parameter: A `CWDevice` object, see [[First Steps: Quick API Documentation]] for details. 
 
 Detecting devices is great, but we need to connect them to actually do something with them. Easy, we just use `connect()`:
 
@@ -92,7 +92,7 @@ Connichiwa.on("deviceDistanceChanged", function(device) {
 ```
 
 ## How to go on?
-You just wrote your first Connichiwa-based application and it already handles the most important Connichiwa events and functions. Connichiwa can do more, though. To find out about it, check out the [[short API documentation]].
+You just wrote your first Connichiwa-based application and it already handles the most important Connichiwa events and functions. Connichiwa can do more, though. To find out about it, check out [[First Steps: Quick API Documentation]].
 
 ## Executing JavaScript on remote devices
 Oftentimes, you want to execute JavaScript on a connected device. There are three ways to do that:
