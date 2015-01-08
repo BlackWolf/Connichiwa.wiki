@@ -67,15 +67,15 @@ Connichiwa.on("deviceDetected", function(device) {
 });
 ```
 
-### Custom events
-Your application can also create and respond to custom events, which is the main way of communication between devices. There are three methods to do so:
+### Custom Messages
+Your application can also create and respond to custom messages, which is the main way of communication between devices.
 
-#### Connichiwa.send(device, event, message)
-Sends the given message (a JSON object) to the given device.
+#### `Connichiwa.send(device, name, message)`
+Sends the given message (a JSON object) with the given name to the given device.
 
 **Arguments**:
 * `device`: A device identifier, a CWDevice or the string "master". The message target.
-* `event`: The name of the event.
+* `name`: The name of the message.
 * `message`: A valid JSON object that can contain arbitrary key-value pairs which will be sent to the target device. Keys starting with an underscore `_` are reserved by Connichiwa and should not be used.
 
 **Example**:
@@ -89,3 +89,11 @@ Connichiwa.onMessage("rotate", function(message) {
    console.log(JSON.stringify(message)); //will print { "newvalue" : "90deg" }
 });
 ```
+
+#### `Connichiwa.broadcast(name, message, sendToSelf)`
+Broadcasts the given message with the given name to all devices. If `sendToSelf` is set to true, the message will also be broadcasted to the event where the call originated from.
+
+**Arguments:**
+* `name`: The name of the message.
+* `message`: A valid JSON object that can contain arbitrary key-value pairs which will be sent to the devices. Keys starting with an underscore `_` are reserved by Connichiwa and should not be used.
+* `sendToSelf`: If set to `true`, the message will also be sent to the device that calls `broadcast()`, otherwise it won't. Default: `false`
