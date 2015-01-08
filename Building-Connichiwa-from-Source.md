@@ -13,11 +13,10 @@ If you want more control you can build the framework by yourself. This allows yo
 To include the framework into your project we need to find it: 
 
 1. In Xcode, go to the Project navigator (CMD+1)
-2. Open the `Products` folder. Right-click `libConnichiwa.a` and select `Show in Finder`. The directory will contain the files `Connichiwa.framework` and `ConnichiwaResources.bundle`
-3. Open your own project in XCode, and drag `Connichiwa.framework` into root of your Project navigator. Check `Copy items if needed`
-4. Drag `ConnichiwaResources.bundle` into the `Supporting Files` folder of your project. Check `Copy items if needed` as well
-
-Connichiwa is now part of your project.
+2. Open the `Products` folder. Right-click `libConnichiwa.a` and select `Show in Finder`. Here are all the files we need.
+3. Close the Connichiwa XCode project and open your own XCode project
+4. Drag `Connichiwa.framework` into the root of your Project. Check `Copy items if needed`
+5. Drag `ConnichiwaResources.bundle` into the `Supporting Files` folder of your project. Check `Copy items if needed` as well
 
 ### Dependency: Add Nodelike
 Nodelike is a must-have dependency of Connichiwa. It is part of the repository and was already built when you built the `Connichiwa Fat Binary`. Actually, it sits in the same folder as the files from the previous step and the files are called `Nodelike.framework` and `NodelikeResources.bundle`. Perform the same steps as with Connichiwa before.
