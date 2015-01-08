@@ -31,4 +31,30 @@ As a last step, you need to include the necessary iOS Frameworks that Connichiwa
 3. Expand the `Link Binary With Libraries` phase
 4. Search for and add `JavaScriptCore.framework`, `CoreBluetooth.framework` and `CoreLocation.framework`
 
-Done!
+### Create a web application
+Learn how to create a Connichiwa-based web application [[here]]
+
+### Code Setup
+In order to make everything work, your code should setup a single instance of `CWWebApplication` at some point:
+
+    self.webApp = [[CWWebApplication alloc] init];
+
+
+You further need to forward `applicationWillResignActive`, `applicationDidEnterBackground`, `applicationWillEnterForeground`, `applicationDidBecomeActive` and `applicationWillTerminate` from your AppDelegate to CWWebApplication, for example:
+
+    - (void)applicationWillResignActive:(UIApplication *)application
+    {    
+        [self.webApp applicationWillResignActive];
+    }
+
+
+Then, finally, launch your Connichiwa application:
+    
+    //Set the UIWebView that will be used if this device is used as a remote device
+    [self.webApp setRemoteWebView:self.remoteWebView];
+
+    //Set this device's name that will be sent to other devices
+    [self.webApp setDeviceName:[[UIDevice currentDevice] name]];
+
+    //Launch the web application at the given documentRoot and display it on the given UIWebView
+    [self.webApp launchWithDocumentRoot:documentRoot onWebview:self.webView];
