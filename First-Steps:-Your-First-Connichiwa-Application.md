@@ -93,23 +93,3 @@ Connichiwa.on("deviceDistanceChanged", function(device) {
 
 ## How to go on?
 You just wrote your first Connichiwa-based application and it already handles the most important Connichiwa events and functions. Connichiwa can do more, though. To find out about it, check out [[First Steps: Quick API Documentation]].
-
-## Executing JavaScript on remote devices
-Oftentimes, you want to execute JavaScript on a connected device. There are three ways to do that:
-
-1. We can append a `<script>` tag using `append()`:  
-    ```JS
-    device.append("<script>alert('custom javascript on remote devices!');</script>");
-    ```
-
-2. Connichiwa provides a `loadScript` method to load JavaScript files on remote devices. A callback is executed once the JavaScript was loaded:  
-    ```JS
-    device.loadScript("/myScript.js", function() {
-        alert("myScript.js was loaded and can be used!");
-    });
-    ```
-
-3. Connichiwa can automatically load scripts on any connected device for scripts that you need on any remote device anyway:
-    ```JS
-        Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
-    ```
