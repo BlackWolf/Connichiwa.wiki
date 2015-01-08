@@ -1,10 +1,15 @@
 ## Global Stuff
-Connichiwa has some global variables and settings that you can adjust. These are:
+#### `Connichiwa.isMaster()`
+`true` if the current device is the master device (where your application is running). `false` if the device is a remotely connected device
 
-* `Connichiwa.isMaster()`: `true` if the current device is the master device (where your application is running). `false` if the device is a remotely connected device
-* `Connichiwa.getIdentifier()`: A string representing a 128-bit UUID, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. This is the unique identifier of the current device
-* `Connichiwa.autoConnect` (only on master): Setting this to true will make Connichiwa automatically connect any device in range. 
-* `Connichiwa.autoLoadScripts` (only on master): An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
+#### `Connichiwa.getIdentifier()`
+A string representing a 128-bit UUID, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. This is the unique identifier of the current device
+
+#### `Connichiwa.autoConnect` (master only)  
+Setting this to true will make Connichiwa automatically connect any device in range. 
+
+#### `Connichiwa.autoLoadScripts` (master only)
+An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
 
 ## Executing JavaScript on remote devices
 For almost any application you will need to execute custom JavaScript on remote devices. There are three ways to do that:
@@ -27,32 +32,60 @@ For almost any application you will need to execute custom JavaScript on remote 
     ```
 
 ## Events
-### The onLoad event
-Connichiwa sents its own onLoad event. A callback can be attached to it using `Connichiwa.onLoad()`. On the master, this is equivalent to jQuery's `load()`, on remote devices this will be fired at an appropriate time when everything Connichiwa-related has been loaded:
+####  `Connichiwa.onLoad(callback)`
+Attaches the given callback to Connichiwa's own load event. On the master, this is equivalent to jQuery's `load()`, on remote devices this will be fired at an appropriate time when everything Connichiwa-related has been loaded:
 
+**Arguments**:
+* `callback`: The callback to execute when the load event fires
+
+**Example**:
 ```JS
 Connichiwa.onLoad(function() {
     /* Do something with Connichiwa, you can be sure it has been loaded now. */
 });
 ```
 
-### Device Events
-Connichiwa sends a number of events to your application. These events are **not** sent to remote devices. They are handled using `Connichiwa.on()`, which is only available on the master device. It takes the name of the event and the callback to execute when the event is triggered. For example:
+#### `Connichiwa.on(event, callback)` (master only)
+Attaches a callback to the given event. Connichiwa sends a number of events to your application, mostly related to nearby devices. Connichiwa sends a number of events to your application. 
 
+**Possible Events**:
+* `deviceDetected`: Sent when a new device was detected nearby. Receives the detected `CWDevice` as its only argument.
+* `deviceDistanceChanged`: Sent when the distance of a nearby device changes. Is sent for ALL nearby devices, not only connected devices.  Receives the detected `CWDevice` as its only argument.
+* `deviceLost`: Sent when a previously detected device was lost.  Receives the detected `CWDevice` as its only argument.
+* `deviceConnected`: Sent when a remote device was connected. The device can now be used as a remote device.  Receives the detected `CWDevice` as its only argument.
+* `connectFailed`: Sent when the connection to a remote device failed.  Receives the detected `CWDevice` as its only argument.
+* `deviceDisconnected`: Sent when a connected remote device was disconnected.  Receives the detected `CWDevice` as its only argument.
+
+**Arguments**:
+* `event`: The name of the event to handle
+* `callback`: The callback to execute when the given event is triggered
+
+**Example**:
 ```JS
-Connichiwa.on("deviceDetected, function(device) {
-    /* Handle the deviceDetected event */
+Connichiwa.on("deviceDetected", function(device) {
+    device.connect();
 });
 ```
 
-The events sent by Connichiwa are:
+### Custom events
+Your application can also create and respond to custom events, which is the main way of communication between devices. There are three methods to do so:
 
-* `deviceDetected`: Sent when a new device was detected nearby
-* `deviceDistanceChanged`: Sent when the distance of a nearby device changes. Is sent for ALL nearby devices, not only connected devices.
-* `deviceLost`: Sent when a previously detected device was lost
-* `deviceConnected`: Sent when a remote device was connected. The device can now be used as a remote device.
-* `connectFailed`: Sent when the connection to a remote device failed.
-* `deviceDisconnected`: Sent when a connected remote device was disconnected
+#### Connichiwa.send(device, event, message)
+Sends the given message (a JSON object) to the given device.
 
-### Sending & Handling custom events
-Your application can also create and respond to custom events, which is the main way of communication between devices. 
+**Arguments**:
+* `device`: A device identifier, a CWDevice or the string "master". The message target.
+* `event`: The name of the event.
+* `message`: A valid JSON object that can contain arbitrary key-value pairs which will be sent to the target device. Keys starting with an underscore `_` are reserved by Connichiwa and should not be used.
+
+**Example**:
+```JS
+var message = { "newvalue" : "90deg" };
+Connichiwa.send(device, "rotate", message);
+
+//... on another device (or the same device), the message can be handled...
+
+Connichiwa.onMessage("rotate", function(message) {
+   console.log(JSON.stringify(message)); //will print { "newvalue" : "90deg" }
+});
+```
