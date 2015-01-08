@@ -33,23 +33,27 @@ Connichiwa.on("deviceLost", function(device) {
 
 `Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events have a single parameter: A `CWDevice` object, see [[the short API Documentation]] for details. 
 
-Detecting devices is great, but we want to do something we them! Let's connect detected devices:
+Detecting devices is great, but we need to connect them to actually do something with them. Easy, we just use `connect()`:
 
 ```JS
 Connichiwa.on("deviceDetected", function(device) {
     $("#lastaction").append(device.getName()+" has been detected!");
     device.connect();
 });
+```
 
+When a device was successfully connected, the `deviceConnected` event is fired:
+
+```JS
 Connichiwa.on("deviceConnected", function(device) {
     device.append("Hi, I'm "+device.getName()+" and I am now part of your app!");
 });
 ```
 
-When a device was successfully connected, the `deviceConnected` event is fired. In this case, we use `CWDevice`'s `append()` method to append a text to each connected device.
+Here, we use the device's `append()` method to append a simple text to the `<body>` of each connected device.
 
 ## Distance Sensing
-Now let's filter our devices: Connichiwa supports distance approximation, so let's only show content on closeby devices. For this, we replace `deviceConnected` with a new event, `deviceDistanceChanged`:
+Connichiwa approximates the distance to other devices, so let's only show content on closeby devices. When the distance of a remote device changes the `deviceDistanceChanged` is fired:
 
 ```JS
 Connichiwa.on("deviceDistanceChanged", function(device) {
@@ -58,12 +62,6 @@ Connichiwa.on("deviceDistanceChanged", function(device) {
     }
 });
 ```
-
-You should notice two things: 
-
-1. We check if the device is connected using `isConnected()`. The reason is that `deviceDistanceChanged` is also fired for non-connected devices
-
-2. The approximated distance in meters is easily available as a property of `CWDevice`
 
 ## Putting it together
 Alright, let's put everything together: With a few lines, we will create an application that detects and connects nearby devices and creates a log of them. Remote devices will show and live-update their distance to the main device. Devices where the distance cannot be determined will show a replacement message:
@@ -83,12 +81,18 @@ Connichiwa.on("deviceLost", function(device) {
 
 Connichiwa.on("deviceDistanceChanged", function(device) {
     if (device.isConnected()) {
-        device.append("Hi, I'm "+device.getName()+" and I'm "+device.distance+"m from you.");
+        if (distance === -1) {
+            device.append("Hi, I'm "+device.getName()+" and my distance is unknown :-(");
+        } else {
+            device.append("Hi, I'm "+device.getName()+" and I'm "+device.distance+"m from you.");
+        }
     }
 });
 </script>
 ```
 
+## How to go on?
+You just wrote your first Connichiwa-based application and it already handles the most important Connichiwa events and functions. Connichiwa can do more, though. To find out about it, check out the [[short API documentation]].
 
 ## Executing JavaScript on remote devices
 Oftentimes, you want to execute JavaScript on a connected device. There are three ways to do that:
