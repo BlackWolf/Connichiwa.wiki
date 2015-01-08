@@ -2,7 +2,7 @@ Welcome to the Connichiwa wiki!
 
 [[What is Connichiwa?]]
 
-[[Getting started: Run a Connichiwa application]]
+[[First Steps - Create a Connichiwa Application]]
 
 [[Getting Started: Add Connichiwa to iOS Application]]
 
