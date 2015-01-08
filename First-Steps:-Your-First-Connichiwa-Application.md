@@ -19,7 +19,7 @@ To use Connichiwa, you need to have the following in your `<head>`:
 ```
 
 ## Detecting & Connecting Other Devices
-Let's start by reacting to new and lost nearby devices:
+Let's start by making our app react to other devices:
 
 ```JS
 Connichiwa.on("deviceDetected", function(device) {
