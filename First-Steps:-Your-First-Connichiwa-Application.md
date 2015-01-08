@@ -49,7 +49,7 @@ Connichiwa.on("deviceConnected", function(device) {
 When a device was successfully connected, the `deviceConnected` event is fired. In this case, we use `CWDevice`'s `append()` method to append a text to each connected device.
 
 ## Distance Sensing
-Now let's filter our devices: Connichiwa supports distance approximation based on the Bluetooth signal strength, so let's only show content on closeby devices. For this, we replace `deviceConnected` to a new event, `deviceDistanceChanged`:
+Now let's filter our devices: Connichiwa supports distance approximation, so let's only show content on closeby devices. For this, we replace `deviceConnected` with a new event, `deviceDistanceChanged`:
 
 ```JS
 Connichiwa.on("deviceDistanceChanged", function(device) {
