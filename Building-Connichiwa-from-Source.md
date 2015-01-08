@@ -52,6 +52,7 @@ Then, finally, launch your Connichiwa application:
     [self.webApp setDeviceName:[[UIDevice currentDevice] name]];
 
     //Launch the web application at the given documentRoot and display it on the given UIWebView
+    //The document root should be the root of your web application (where your index.html lies)
     //To set the document root to the root of your application, use [[NSBundle mainBundle] bundlePath]
     [self.webApp launchWithDocumentRoot:documentRoot onWebview:self.webView];
 
