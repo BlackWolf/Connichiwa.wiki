@@ -12,51 +12,75 @@ Now you know how to get other devices to connect to your app. Now let's finally 
 ## Preparing your web app
 To use Connichiwa, you need to have the following in your `<head>`:
 
-    <script src="/connichiwa-scripts/gyro.min.js"></script>
-    <script src="/connichiwa-scripts/jquery.js"></script> <!-- You can also use your own jQuery -->
-    <script src="/connichiwa/connichiwa.js"></script>
+```HTML
+<script src="/connichiwa-scripts/gyro.min.js"></script>
+<script src="/connichiwa-scripts/jquery.js"></script> <!-- You can also use your own jQuery -->
+<script src="/connichiwa/connichiwa.js"></script>
+```
 
 ## Detecting & Connecting Other Devices
+Let's start by reacting to new and lost nearby devices:
 
-    Connichiwa.on("deviceDetected", function(device) {
-        $("#lastaction").append(device.getName()+" has been detected!");
-    });
+```JS
+Connichiwa.on("deviceDetected", function(device) {
+    $("#lastaction").append(device.getName()+" has been detected!");
+});
 
-    Connichiwa.on("deviceLost", function(device) {
-        $("#lastaction").append(device.getName()+" was lost!");
-    });
+Connichiwa.on("deviceLost", function(device) {
+    $("#lastaction").append(device.getName()+" was lost!");
+});
+```
 
-As you can see, Connichiwa passes `deviceDetected` and `deviceLost` events to your app. Connichiwa events can be handled with the `Connichwa.on()` method. Both events get a `CWDevice` object passed, see [[the short API Documentation]] for details. 
+`Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events have a single parameter: A `CWDevice` object, see [[the short API Documentation]] for details. 
 
-Now, let's change the code so each detected device is connected. We need to connect to another device so we can show content on it:
+Detecting devices is great, but we want to do something we them! Let's connect detected devices:
 
-    Connichiwa.on("deviceDetected", function(device) {
-        $("#lastaction").append(device.getName()+" has been detected!");
-        device.connect();
-    });
+```JS
+Connichiwa.on("deviceDetected", function(device) {
+    $("#lastaction").append(device.getName()+" has been detected!");
+    device.connect();
+});
 
-Once a device has been connected, the `deviceConnected` event is fired:
+Connichiwa.on("deviceConnected", function(device) {
+    device.append("Hi, I'm "+device.getName()+" and I am now part of your app!");
+});
+```
 
-    Connichiwa.on("deviceConnected", function(device) {
+When a device was successfully connected, the `deviceConnected` event is fired. In this case, we use `CWDevice`'s `append()` method to append a text to each connected device.
+
+## Distance Sensing
+Now let's filter our devices: Connichiwa supports distance approximation based on the Bluetooth signal strength, so let's only show content on closeby devices. For this, we replace `deviceConnected` to a new event, `deviceDistanceChanged`:
+
+```JS
+Connichiwa.on("deviceDistanceChanged", function(device) {
+    if (device.isConnected() && device.distance < 2.0) {
         device.append("Hi, I'm "+device.getName()+" and I am now part of your app!");
-    });
+    }
+});
+```
 
-Connichiwa provides convenient functions to show or update content on other devices. In this case, we used `CWDevice`'s `append()` to add a given piece of HTML to the other device's body.
+You should notice two things: 
+
+1. We check if the device is connected using `isConnected()`. The reason is that `deviceDistanceChanged` is also fired for non-connected devices
+
+2. The approximated distance in meters is easily available as a property of `CWDevice`
 
 ## Executing JavaScript on remote devices
 Oftentimes, you want to execute JavaScript on a connected device. There are three ways to do that:
 
 1. We can append a `<script>` tag using `append()`:  
-`device.append("<script>alert('custom javascript on remote devices!');</script>");`
+    ```JS
+    device.append("<script>alert('custom javascript on remote devices!');</script>");
+    ```
 
 2. Connichiwa provides a `loadScript` method to load JavaScript files on remote devices. A callback is executed once the JavaScript was loaded:  
-
+    ```JS
     device.loadScript("/myScript.js", function() {
         alert("myScript.js was loaded and can be used!");
     });
+    ```
 
 3. Connichiwa can automatically load scripts on any connected device for scripts that you need on any remote device anyway:
-
-   Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
- 
-## Proximity Sensing
+    ```JS
+        Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
+    ```
