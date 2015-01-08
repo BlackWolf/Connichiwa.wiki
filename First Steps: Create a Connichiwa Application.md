@@ -7,9 +7,9 @@ In order to run an application with Connichiwa, you need the following:
 Please note that we are actively working on removing the Apple dependencies. If you are not a a Mac user, please check back in a few weeks.
 
 ## How does it work?
-In order to detect other devices, Connichiwa needs help by iOS. This is why a Connichiwa application is deployed through XCode. Also, Connichiwa runs a webserver right on your iOS device, so you don't need to take care of setting up a server. Sounds difficult? It's not. With our example application you can [get your web application running in a matter of minutes](##Step_1_Get_the_example_project). You need to add your web application to an XCode project that uses Connichiwa. By running the application on your iOS device, you will also deploy your web application and Connichiwa will then take care of running it.
+In order to detect other devices, Connichiwa needs help by iOS. This is why a Connichiwa application is deployed through XCode. Also, Connichiwa runs a webserver right on your iOS device, so you don't need to take care of setting up a server. Sounds difficult? It's not. With our example application you can [get your web application running in a matter of minutes](#step-1-get-the-example-project). You need to add your web application to an XCode project that uses Connichiwa. By running the application on your iOS device, you will also deploy your web application and Connichiwa will then take care of running it.
 
-##Step 1 Get the example project
+##Step 1: Get the example project
 The easiest way to create a Connichiwa application is to use the [example application](http://template.connichiwa.info). It is a single-view iPhone and iPad application with a fullscreen webview that displays Connichiwa. 
 
 1. Download the [example application](http://template.connichiwa.info)
