@@ -65,6 +65,31 @@ You should notice two things:
 
 2. The approximated distance in meters is easily available as a property of `CWDevice`
 
+## Putting it together
+Alright, let's put everything together: With a few lines, we will create an application that detects and connects nearby devices and creates a log of them. Remote devices will show and live-update their distance to the main device. Devices where the distance cannot be determined will show a replacement message:
+
+```HTML
+<div id="devicelog"></div>
+
+<script>
+Connichiwa.on("deviceDetected", function(device) {
+    $("#devicelog").append(device.getName()+" has been detected!<br/>");
+    device.connect();
+});
+
+Connichiwa.on("deviceLost", function(device) {
+    $("#devicelog").append(device.getName()+" was lost!<br/>");
+});
+
+Connichiwa.on("deviceDistanceChanged", function(device) {
+    if (device.isConnected()) {
+        device.append("Hi, I'm "+device.getName()+" and I'm "+device.distance+"m from you.");
+    }
+});
+</script>
+```
+
+
 ## Executing JavaScript on remote devices
 Oftentimes, you want to execute JavaScript on a connected device. There are three ways to do that:
 
