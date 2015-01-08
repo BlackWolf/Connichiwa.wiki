@@ -13,10 +13,9 @@ If you want more control you can build the framework by yourself. This allows yo
 To include the framework into your project we need to find it: 
 
 1. In Xcode, go to the Project navigator (CMD+1)
-2. Open the `Products` folder. Right-click `libConnichiwa.a` and select `Show in Finder`
-3. The directory will contain the files `Connichiwa.framework` and `ConnichiwaResources.bundle`
-4. Open your own project in XCode, and drag `Connichiwa.framework` into root of your Project navigator. Check `Copy items if needed`
-5. Drag `ConnichiwaResources.bundle` into the `Supporting Files` folder of your project. Check `Copy items if needed` as well
+2. Open the `Products` folder. Right-click `libConnichiwa.a` and select `Show in Finder`. The directory will contain the files `Connichiwa.framework` and `ConnichiwaResources.bundle`
+3. Open your own project in XCode, and drag `Connichiwa.framework` into root of your Project navigator. Check `Copy items if needed`
+4. Drag `ConnichiwaResources.bundle` into the `Supporting Files` folder of your project. Check `Copy items if needed` as well
 
 Connichiwa is now part of your project.
 
