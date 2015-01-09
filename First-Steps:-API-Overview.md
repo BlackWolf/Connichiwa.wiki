@@ -103,8 +103,6 @@ Connected devices only gets really useful if you can execute JavaScript on them.
 ## Send & Receive Custom Messages
 To communicate between devices, Connichiwa offers several functions for message exchange. In general, you can create a message and send it to one or more devices. You can also set up message handlers that execute a callback function when a certain message is received. 
 
-To send message, Connichiwa offers `Connichiwa.send()`, `Connichiwa.broadcast()` and `Connichiwa.respond()`. To execute code for messages, you can install message handler using `Connichiwa.onMessage()`.
-
 `Connichiwa.send(device, name, message)` is the main way of sending messages. It sends a message to a single device. The `device` is a `CWDevice` or the string "master". `name` is the message name and `message` is an arbitrary object that will be sent to the device.
 
 `Connichiwa.broadcast(name, message, sendToSelf)` works like `send()`, but sends the message to all other devices. If `sendToSelf` is set to `true`, the message will also be sent to the device from which the message originates.
