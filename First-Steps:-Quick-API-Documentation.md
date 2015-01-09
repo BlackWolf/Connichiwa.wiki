@@ -33,7 +33,7 @@ A remote device only gets really useful if you can execute JavaScript on it. The
 
 ## Events
 #####  `Connichiwa.onLoad(callback)`
-Attaches the given callback to Connichiwa's own load event. On the master, this is equivalent to jQuery's `load()`, on remote devices this will be fired at an appropriate time when everything Connichiwa-related has been loaded:
+Attaches the given callback to Connichiwa's own load event. This is equivalent to jQuery's `load()` except it also fires when the page was loaded before the callback is attached. This is particularly useful on remote devices, where we often load JavaScript files asynchronously.
 
 **Arguments**:
 * `callback`: The callback to execute when the load event fires
