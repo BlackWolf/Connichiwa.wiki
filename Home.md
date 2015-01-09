@@ -6,4 +6,4 @@
 
 [[First Steps: API Overview]]
 
-[[Quick API Documentation]]
+[[Short API Documentation]]
