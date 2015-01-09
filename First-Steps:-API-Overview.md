@@ -1,3 +1,7 @@
+## TOC
+* [Include the API](#include-the-api)
+* [Detection & Connecting](#detection--connection)
+
 ## Include the API
 In order to use any Connichwa functions, you need the following in your `<head>`:
 
@@ -7,7 +11,7 @@ In order to use any Connichwa functions, you need the following in your `<head>`
 <script src="/connichiwa/connichiwa.min.js"></script>
 ```
 
-## Connecting other devices
+## Detection & Connecting
 There are numerous events related to device detection and connection. You can attach one ore more callback functions to a device using `Connichiwa.on()`, for example:
 
 ```JS
