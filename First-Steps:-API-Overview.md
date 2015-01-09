@@ -125,6 +125,10 @@ To communicate between devices, Connichiwa offers several functions for message 
 //is a common pattern where we use a single JavaScript file on the master and
 //all remote devices. 
 
+//This script also makes use of Connichiwa.autoConnect, which will connect any
+//detected device automatically. It is basically a shortcut for:
+//Connichiwa.on("deviceDetected", function(device) { device.connect(); });
+
 if (Connichiwa.isMaster()) {
     Connichiwa.autoLoadScripts = [ "/main.js" ];
     Connichiwa.on("deviceConnected", function(device) {
