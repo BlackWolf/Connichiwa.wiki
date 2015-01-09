@@ -65,6 +65,10 @@ After a device was successfully connected it can be used by your application. Th
 ```JS
 var devices = [];
 
+Connichiwa.on("deviceDetected", function(device) {
+    device.connect();
+});
+
 Connichiwa.on("deviceConnected", function(device) {
     //We can finally do something with the device, for example show content
     device.append("<b>Connected!</b>");
