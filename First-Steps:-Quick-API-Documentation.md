@@ -175,6 +175,9 @@ Returns `true` if a call to `connect()` will have an effect on this device. This
 ##### `isConnected()`
 Returns `true` if the device is connected and can be used by the application. Calls such as `append()` or `loadScript()` will have no effect as long as the device is not connected.
 
+##### `connect()` (master only)
+The master device can connect nearby devices by calling this method on a `CWDevice`. If the device is already connected this method will have no effect.
+
 ##### `append(targetElement, html)`
 Will append the given piece of HTML (or a copy of the given DOM or jQuery object) to the given element on the device.
 
