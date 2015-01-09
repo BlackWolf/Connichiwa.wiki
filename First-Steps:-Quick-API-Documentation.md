@@ -1,14 +1,14 @@
 ## Global Stuff
-#### `Connichiwa.isMaster()`
+##### `Connichiwa.isMaster()`
 `true` if the current device is the master device (where your application is running). `false` if the device is a remotely connected device
 
-#### `Connichiwa.getIdentifier()`
+##### `Connichiwa.getIdentifier()`
 A string representing a 128-bit UUID, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. This is the unique identifier of the current device
 
-#### `Connichiwa.autoConnect` (master only)  
+##### `Connichiwa.autoConnect` (master only)  
 Setting this to true will make Connichiwa automatically connect any device in range. 
 
-#### `Connichiwa.autoLoadScripts` (master only)
+##### `Connichiwa.autoLoadScripts` (master only)
 An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
 
 ## Executing JavaScript on remote devices
@@ -32,7 +32,7 @@ For almost any application you will need to execute custom JavaScript on remote 
     ```
 
 ## Events
-####  `Connichiwa.onLoad(callback)`
+#####  `Connichiwa.onLoad(callback)`
 Attaches the given callback to Connichiwa's own load event. On the master, this is equivalent to jQuery's `load()`, on remote devices this will be fired at an appropriate time when everything Connichiwa-related has been loaded:
 
 **Arguments**:
@@ -45,7 +45,7 @@ Connichiwa.onLoad(function() {
 });
 ```
 
-#### `Connichiwa.on(event, callback)` (master only)
+##### `Connichiwa.on(event, callback)` (master only)
 Attaches a callback to the given event. Connichiwa sends a number of events to your application, mostly related to nearby devices. Connichiwa sends a number of events to your application. 
 
 **Possible Events**:
@@ -70,7 +70,7 @@ Connichiwa.on("deviceDetected", function(device) {
 ### Custom Messages
 Your application can also create and respond to custom messages, which is the main way of communication between devices.
 
-#### `Connichiwa.send(device, name, message)`
+##### `Connichiwa.send(device, name, message)`
 Sends the given message (a JSON object) with the given name to the given device.
 
 **Arguments**:
@@ -90,7 +90,7 @@ Connichiwa.onMessage("rotate", function(message) {
 });
 ```
 
-#### `Connichiwa.broadcast(name, message, sendToSelf)`
+##### `Connichiwa.broadcast(name, message, sendToSelf)`
 Broadcasts the given message with the given name to all devices. If `sendToSelf` is set to true, the message will also be broadcasted to the device where the call originated from.
 
 **Arguments:**
@@ -104,7 +104,7 @@ var message = { "newvalue" : 90 };
 Connichiwa.broadcast("rotate", message, true);
 ```
 
-#### `Connichiwa.respond(originalMessage, responseName, response)`
+##### `Connichiwa.respond(originalMessage, responseName, response)`
 Convenience method that will respond to a message. The given response will be sent back to the device the given originalMessage originated from.
 
 **Arguments**:
