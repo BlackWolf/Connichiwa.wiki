@@ -92,7 +92,7 @@ Connected devices only gets really useful if you can execute JavaScript on them.
 
 1. Append a `<script>` tag using `Connichiwa.append()`. `device` is a `CWDevice` object.
     ```JS
-    Connichiwa.append(device, "<script>alert('custom javascript on remote devices!');</script>");
+    Connichiwa.append(device, "<script>alert('custom javascript on remote devices!');</scr"+"ipt>");
     ```
 
 2. Using `Connichiwa.loadScript` method to load an entire file. `device` is a `CWDevice` object. The callback is optional and is called after the JavaScript was loaded:
@@ -104,7 +104,7 @@ Connected devices only gets really useful if you can execute JavaScript on them.
 
 3. Connichiwa automatically loads any scripts in the `Connichiwa.autoLoadScripts` array on any newly connected device:
     ```JS
-        Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
+        if (Connichiwa.isMaster()) Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
     ```
 
 ## Send & Receive Custom Messages
