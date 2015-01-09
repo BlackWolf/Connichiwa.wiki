@@ -120,3 +120,6 @@ Connichwa.onMessage("rotate", function(message) {
     Connichiwa.respond(message, "didrotate", response);
 });
 ```
+
+## Device Stitching
+Connichiwa supports "device stitching", which means determining the relative position of two devices using a cross-device gesture. The documentation for this will be coming soon :-)
