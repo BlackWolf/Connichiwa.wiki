@@ -132,7 +132,7 @@ Connichiwa.onMessage("doRotate", function(message) {
 });
 ```
 
-A common problem is that you need to know where a message came from. Connichiwa adds a `_source` property to every message that contains the identifier of the source device:
+A common problem is that you need to know where a message came from. Connichiwa adds a `_source` property to every message. It contains the unique string identifier of the source device:
 
 ```JS
 var lastRotate = {};
