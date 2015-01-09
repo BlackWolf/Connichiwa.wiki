@@ -46,15 +46,15 @@ Connichiwa.onLoad(function() {
 ```
 
 ##### `Connichiwa.on(event, callback)` (master only)
-Attaches a callback to the given event. Connichiwa sends a number of events to your application, mostly related to nearby devices. Connichiwa sends a number of events to your application. 
+Attaches a callback to the given event. Connichiwa sends a number of events to your application, mostly related to nearby devices.
 
 **Possible Events**:
 * `deviceDetected`: Sent when a new device was detected nearby. Receives the detected `CWDevice` as its only argument.
-* `deviceDistanceChanged`: Sent when the distance of a nearby device changes. Is sent for ALL nearby devices, not only connected devices.  Receives the detected `CWDevice` as its only argument.
-* `deviceLost`: Sent when a previously detected device was lost.  Receives the detected `CWDevice` as its only argument.
-* `deviceConnected`: Sent when a remote device was connected. The device can now be used as a remote device.  Receives the detected `CWDevice` as its only argument.
-* `connectFailed`: Sent when the connection to a remote device failed.  Receives the detected `CWDevice` as its only argument.
-* `deviceDisconnected`: Sent when a connected remote device was disconnected.  Receives the detected `CWDevice` as its only argument.
+* `deviceDistanceChanged`: Sent when the distance of a nearby device changes. Receives the moved `CWDevice` as its only argument.
+* `deviceLost`: Sent when a previously detected device was lost.  Receives the lost `CWDevice` as its only argument.
+* `deviceConnected`: Sent when a remote device was connected. The device can now be used as a remote device.  Receives the connected `CWDevice` as its only argument.
+* `connectFailed`: Sent when the connection to a remote device failed.  Receives the failed `CWDevice` as its only argument.
+* `deviceDisconnected`: Sent when a connected remote device was disconnected.  Receives the disconnected `CWDevice` as its only argument.
 
 **Arguments**:
 * `event`: The name of the event to handle
