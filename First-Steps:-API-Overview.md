@@ -18,7 +18,7 @@ Connichiwa.on("deviceConnected", function(device) {
 
 Every such callback will receive a single argument of type `CWDevice`. See the [[API Documentation|First Steps: Quick API Documentation]] to learn the details of `CWDevice`.
 
-##### Detection
+#### Detection
 When a device running a Connichiwa application (currently iOS or Mac OS X devices) is near your device, it will be detected using Bluetooth and trigger the `deviceDetected` event. When the Connichiwa application is terminated, Bluetooth is switched off or the device moves out of range, it will trigger the `deviceLost` event. 
 
 Please note that devices that connect directly through a web browser will not trigger detection events, but only connection-related events.
@@ -39,7 +39,7 @@ Connichiwa.on("deviceLost", function(device) {
 });
 ```
 
-##### Distance Approximation
+#### Distance Approximation
 The distance to detected devices is approximated and accessible through the `CWDevice`'s `distance` property. The distance if given in meters. Changes in the distance trigger the `deviceDistanceChanged` event. Please be aware that this distance is an approximation based on the bluetooth signal strength. This approximation can be inaccurate, in particular with many Bluetooth devices nearby. Your application should never rely on exact values.
 
 **Example**:
