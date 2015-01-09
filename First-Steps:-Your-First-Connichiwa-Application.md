@@ -26,11 +26,11 @@ Let's start by making our app react to other devices:
 
 <script>
 Connichiwa.on("deviceDetected", function(device) {
-    $("#lastaction").append(device.getName()+" has been detected!");
+    $("#lastaction").append(device.getName()+" has been detected!<br/>");
 });
 
 Connichiwa.on("deviceLost", function(device) {
-    $("#lastaction").append(device.getName()+" was lost!");
+    $("#lastaction").append(device.getName()+" was lost!<br/>");
 });
 </script>
 ```
@@ -41,7 +41,7 @@ Detecting devices is great, but we need to connect them to actually do something
 
 ```JS
 Connichiwa.on("deviceDetected", function(device) {
-    $("#lastaction").append(device.getName()+" has been detected!");
+    $("#lastaction").append(device.getName()+" has been detected!<br/>");
     device.connect();
 });
 ```
