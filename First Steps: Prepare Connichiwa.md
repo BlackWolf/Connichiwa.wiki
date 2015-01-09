@@ -18,7 +18,7 @@ The easiest way to create a Connichiwa application is to use the [template appli
 4. Deploy the application to an iOS device
 
 ## Step 2: Start Developing!
-You are ready to create a Connichiwa web application! Check out [[this page]] to find out how.
+You are ready to create a Connichiwa web application! Check out [this page](First Steps: Your First Connichiwa Application) to find out how.
 
 -----
 
