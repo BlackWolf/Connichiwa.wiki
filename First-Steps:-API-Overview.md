@@ -131,3 +131,18 @@ Connichiwa.onMessage("doRotate", function(message) {
     $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
 });
 ```
+
+A common problem is that you need to know where a message came from. Connichiwa adds a `_source` property to every message that contains the identifier of the source device:
+
+```JS
+var lastRotate = {};
+Connichiwa.onMessage("doRotate", function(message) {
+    //If we receive multiple "doRotate" messages from the same device in quick succession, ignore them
+    if (message._source in lastRotate && (Date.now() - lastRotate[message._source]) < 100) {
+        return;
+    }
+
+    $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
+    lastRotate[message._source] = Date.now();
+});
+```
