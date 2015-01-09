@@ -1,6 +1,7 @@
 ## TOC
 * [Include the API](#include-the-api)
 * [Detection & Connecting](#detection--connecting)
+* [Executing JavaScript on remote devices](#executing-javascript-on-remote-devices)
 
 ## Include the API
 In order to use any Connichwa functions, you need the following in your `<head>`:
@@ -93,7 +94,7 @@ A remote device only gets really useful if you can execute JavaScript on it. Rem
     });
     ```
 
-3. Connichiwa can automatically load scripts on any connected device:
+3. Connichiwa automatically loads any scripts in the `Connichiwa.autoLoadScripts` array on any newly connected device:
     ```JS
         Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
     ```
