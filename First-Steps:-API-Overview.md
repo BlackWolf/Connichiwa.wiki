@@ -109,7 +109,7 @@ To communicate between devices, Connichiwa offers several functions for message 
 
 `Connichiwa.respond(originalMessage, name, message)` is a convenience function to send a message back to the device from which `originalMessage` originated from.
 
-A received message triggers a message event. Use `Connichiwa.onMessage(name, callback)` to execute the `callback` function whenever a message with the name `name` is received.
+`Connichiwa.onMessage(name, callback)` will install `callback` as a handler for messages with name `name`. Whenever a message with the name `name` is received, `callback` will be called and the received message will be passed to it. Multiple callbacks can be installed for messages with the same name by calling `onMessage` multiple times.
 
 **Example**:
 ```JS
