@@ -57,6 +57,8 @@ After a device was successfully connected it can be used by your application. Th
 
 **Example**:
 ```JS
+var devices = [];
+
 Connichiwa.on("deviceConnected", function(device) {
     //We can finally do something with the device, for example show content
     device.append("<b>Connected!</b>");
@@ -66,5 +68,8 @@ Connichiwa.on("deviceConnected", function(device) {
 
     //We can also sent custom messages to the device that it can subscribe to
     device.send("doRotate", { degrees: 90 });
+
+    //Obviously, we can also remember the device for use somewhere else in the application
+    devices.push(device);
 });
 ```
