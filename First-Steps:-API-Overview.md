@@ -139,7 +139,7 @@ var lastRotate = {};
 Connichiwa.onMessage("doRotate", function(message) {
     //If we receive multiple "doRotate" messages from the same device 
     //in quick succession, ignore them
-    if (message._source in lastRotate && Date.now()-lastRotate[message._source] < 100) {
+    if (message._source in lastRotate && (Date.now() - lastRotate[message._source]) < 100) {
         return;
     }
 
