@@ -50,4 +50,21 @@ Connichiwa.on("deviceDistanceChanged", function(device) {
 });
 ```
 
-##### 
+##### Connections
+Your application can connect detected devices by calling the `CWDevice`'s `connect()` method. Devices that use a web browser will automatically connect without your application having to call any method. However a device is connected, the connection process will either trigger the `deviceConnected` event on success or the `connectFailed` event on failure.
+
+After a device was successfully connected it can be used by your application. This means that your application can execute JavaScript on it, show or update content, receive and send messages etc.
+
+**Example**:
+```JS
+Connichiwa.on("deviceConnected", function(device) {
+    //We can finally do something with the device, for example show content
+    device.append("<b>Connected!</b>");
+
+    //We can also execute custom JavaScript on the device. The JavaScript will have access to the Connichiwa Library
+    device.loadScript("/customScript.js");
+
+    //We can also sent custom messages to the device that it can subscribe to
+    device.send("doRotate", { degrees: 90 });
+});
+```
