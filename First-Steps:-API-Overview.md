@@ -73,7 +73,10 @@ Connichiwa.on("deviceConnected", function(device) {
     //We can finally do something with the device, for example show content
     device.append("<b>Connected!</b>");
 
-    //We can also execute custom JavaScript on the device. The JavaScript will have access to the Connichiwa Library
+    //We can also execute custom JavaScript on the device. The JavaScript 
+    //can use the Connichiwa API, which is auto-loaded on remote devices.
+    //Obviously, this line assumes there is a file "customScript.js" in the
+    //root of your web application.
     device.loadScript("/customScript.js");
 
     //We can also sent custom messages to the device that it can subscribe to
