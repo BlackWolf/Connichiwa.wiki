@@ -14,7 +14,7 @@ In order to use any Connichwa functions, you need the following in your `<head>`
 ```
 
 ## Detection & Connecting
-There are numerous events related to device detection and connection. You can attach one ore more callback functions to a device using `Connichiwa.on()`, for example:
+There are numerous events related to device detection and connection. You can attach one ore more callback functions to a device using `Connichiwa.on(event, callback)`, for example:
 
 ```JS
 Connichiwa.on("deviceConnected", function(device) {
