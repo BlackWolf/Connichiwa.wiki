@@ -11,26 +11,6 @@ Setting this to true will make Connichiwa automatically connect any device in ra
 ##### `Connichiwa.autoLoadScripts` (master only)
 An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
 
-## Executing JavaScript on remote devices
-A remote device only gets really useful if you can execute JavaScript on it. There are three ways to do that:
-
-1. Append a `<script>` tag using `Connichiwa.append()`. `device` is a `CWDevice` object.
-    ```JS
-    Connichiwa.append(device, "<script>alert('custom javascript on remote devices!');</script>");
-    ```
-
-2. Using `Connichiwa.loadScript` method to load an entire file. `device` is a `CWDevice` object. The callback is optional and is called after the JavaScript was loaded:
-    ```JS
-    Connichiwa.loadScript(device, "/myScript.js", function() {
-        alert("myScript.js was loaded and can be used!");
-    });
-    ```
-
-3. Connichiwa can automatically load scripts on any connected device:
-    ```JS
-        Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
-    ```
-
 ## Events
 #####  `Connichiwa.onLoad(callback)`
 Attaches the given callback to Connichiwa's own load event. This is equivalent to jQuery's `load()` except it also fires when the page was loaded before the callback is attached. This is particularly useful on remote devices, where we often load JavaScript files asynchronously.
