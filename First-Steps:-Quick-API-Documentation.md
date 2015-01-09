@@ -114,6 +114,7 @@ Connichiwa adds some properties to a message when sending it that can be useful:
 * `_source`: The identifier of the sending device
 * `_target`: The identifier of the receiving device (the current device), but can also be the strings "master" or "broadcast"
 * `_id`: A unique ID that identifies each message
+* `_name`: The message name
 
 **Arguments**:
 * `name`: The name of the messages that callback should be attached to
