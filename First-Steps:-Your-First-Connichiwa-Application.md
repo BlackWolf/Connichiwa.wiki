@@ -50,7 +50,7 @@ Connichiwa.on("deviceConnected", function(device) {
 });
 ```
 
-Here, we use the device's `append()` method to append a simple text to the `<body>` of each connected device.
+Here, we use the device's `append()` method to append a simple text to the `<body>` of each connected device. With these few lines, we have already created an application that detects, connects and displays content on remote devices!
 
 ## Distance Sensing
 Connichiwa approximates the distance to other devices, so let's only show content on closeby devices. When the distance of a remote device changes the `deviceDistanceChanged` is fired:
