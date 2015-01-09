@@ -98,3 +98,24 @@ Connected devices only gets really useful if you can execute JavaScript on them.
     ```JS
         Connichiwa.autoLoadScripts = [ "/firstScript.js", "secondScript.js" ];
     ```
+
+## Send & Receive Custom Messages
+To communicate between devices, Connichiwa offers several functions for message exchange. In general, you can create a message and send it to one or more devices. You can also set up message handlers that execute a callback function when a certain message is received. 
+
+To send message, Connichiwa offers `Connichiwa.send()`, `Connichiwa.broadcast()` and `Connichiwa.respond()`. To respond to messages, you can install event handler using `Connichiwa.onMessage()`.
+
+`Connichiwa.send()` is the main way of sending messages. It takes a target `CWDevice`, a message name and an arbitrary object that will be sent to the other device.
+
+**Example**:
+```JS
+Connichiwa.on("deviceConnected", function(device) {
+    //Rotate a view on every connected device
+    Connichiwa.send(device, "doRotate", { angle: 90 });
+});
+
+//Setup the message handler
+//Note that the message will only be handled on devices where this file has been loaded on. So if we want remote devices to handle the "doRotate" message, we need to load this file on them (for example by adding it to Connichiwa.autoLoadScripts)
+Connichiwa.onMessage("doRotate", function(message) {
+    $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
+});
+```
