@@ -21,7 +21,10 @@ To use Connichiwa, you need to have the following in your `<head>`:
 ## Detecting & Connecting Other Devices
 Let's start by making our app react to other devices:
 
-```JS
+```HTML
+<div id="lastaction"></div>
+
+<script>
 Connichiwa.on("deviceDetected", function(device) {
     $("#lastaction").append(device.getName()+" has been detected!");
 });
@@ -29,6 +32,7 @@ Connichiwa.on("deviceDetected", function(device) {
 Connichiwa.on("deviceLost", function(device) {
     $("#lastaction").append(device.getName()+" was lost!");
 });
+</script>
 ```
 
 `Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events receive an object representing the device (for details see [[First Steps: Quick API Documentation]]).
