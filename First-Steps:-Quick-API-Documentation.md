@@ -108,6 +108,7 @@ Connichiwa.broadcast("rotate", message, true);
 Every time a message with the given name is received from another device, the given callback will be executed. This is the main way to react to messages from other devices. The callback will receive a single argument, which is the message that has been passed to `Connichiwa.send()` or `Connichiwa.broadcast()`. 
 
 **Additional message properties**:
+
 Connichiwa adds some properties to a message when sending it that can be useful:
 
 * `_source`: The identifier of the sending device
@@ -206,5 +207,28 @@ Connichiwa.on("deviceConnected", function(device) {
     device.append(container, "<b>Some HTML code</b>");
 });
 ``` 
+
+##### `loadScript(url, callback)`
+Loads the JavaScript file at the given URL on the device. The optional callback function is executed after the script has been loaded.
+
+**Arguments**:
+* `url`: A URL to a JavaScript file that should be loaded on the device
+* `callback` (optional): Will be called after the file has been loaded
+
+**Examples**:
+```JS
+Connichiwa.on("deviceConnected", function(device) {
+    device.loadScript("/remoteScript.js", function() {
+        //remoteScript.js has loaded, which contained our Connichiwa code for the other device
+        //Now that our remote device installed its event handlers, it will respond to our messages
+        var message = { "newvalue": 90 };
+        device.send("rotate", message);
+    });
+});
+```
+
+##### `send(name, message)`
+A shortcut for `Connichiwa.send(device, name, message)` with the `CWDevice` as the first parameter.
+
 ## Device Stitching
 Connichiwa supports "device stitching", which means determining the relative position of two devices using a cross-device gesture. The documentation for this will be coming soon :-)
