@@ -104,6 +104,32 @@ var message = { "newvalue" : 90 };
 Connichiwa.broadcast("rotate", message, true);
 ```
 
+##### `Connichiwa.onMessage(name, callback)`
+Every time a message with the given name is received from another device, the given callback will be executed. This is the main way to react to messages from other devices. The callback will receive a single argument, which is the message that has been passed to `Connichiwa.send()` or `Connichiwa.broadcast()`. 
+
+**Additional message properties**:
+Connichiwa adds some properties to a message when sending it that can be useful:
+
+* `_source`: The identifier of the sending device
+* `_target`: The identifier of the receiving device (the current device), but can also be the strings "master" or "broadcast"
+* `_id`: A unique ID that identifies each message
+
+**Arguments**:
+* `name`: The name of the messages that callback should be attached to
+* `callback`: The callback function to execute when messages with the given name are received
+
+**Example**:
+```JS
+var message = { "newvalue" : 90 };
+Connichiwa.send(device, "rotate", message);
+
+//... on another device (or the same device), the message can be handled...
+
+Connichiwa.onMessage("rotate", function(message) {
+   infoPanel.css("-webkit-transform", "rotate("+message.newvalue+"deg)");
+});
+```
+
 ##### `Connichiwa.respond(originalMessage, responseName, response)`
 Convenience method that will respond to a message. The given response will be sent back to the device the given originalMessage originated from.
 
@@ -121,5 +147,64 @@ Connichwa.onMessage("rotate", function(message) {
 });
 ```
 
+## `CWDevice`
+A lot of messages in Connichiwa use objects of type `CWDevice` - for example every device-related event (such as `deviceDetected`). You also need `CWDevice` objects to send messages to another device.
+
+##### `getIdentifier()`
+Returns the unique identifier of the device, as the string representation of a 128-bit UUID
+
+##### `getLaunchDate()`
+Returns the startup time of Connichiwa on the device
+
+##### `getName()`
+Returns the name of the device as a string or the string "unknown"
+
+##### `getPPI()`
+Returns the pixels per inch (pixel density) of the device's display. This might be an approximation.
+
+##### `isLocal()`
+Returns `true` if the `CWDevice` represents the current device, otherwise `false`
+
+##### `isNearby()`
+Returns `true` if the device is in Bluetooth range and detected and `false` if the device has been lost
+
+##### `canBeConnected()`
+Returns `true` if a call to `connect()` will have an effect on this device. This returns `false` if the device is out of range or already connected.
+
+##### `isConnected()`
+Returns `true` if the device is connected and can be used by the application. Calls such as `append()` or `loadScript()` will have no effect as long as the device is not connected.
+
+##### `append(targetElement, html)`
+Will append the given piece of HTML (or a copy of the given DOM or jQuery object) to the given element on the device.
+
+**Arguments**:
+* `targetElement` - A CSS selector that represents an element on the target device. The given HTML will be appended to that element using jQuery's `append()`. Can also be a DOM or jQuery object, in which case an id-based selector will be created. If the selector returns no matches on the other device, this method will have no effect. If the selector has multiple matches, this method will behave like jQuery's `append()` for multiple matches.
+* `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be appended to the device.
+
+**Example**:
+Append a piece of HTML code to the device's `<body>` tag:
+```JS
+device.append("body", "<b>Some HTML code</b>");
+``` 
+
+Append a copy of an jQuery object to the device's `<body>` tag:
+```JS
+device.append("body", $(infoPanel));
+``` 
+
+Append a piece of HTML code to an HTML element with ID "container" on the device. If no such HTML element exists on the remote device, this call will have no effect.
+```JS
+var container;
+Connichiwa.onLoad(function() {
+    container = $("<div></div>");
+    container.attr("id", "container");
+    container.html("<b>Welcome to Connichiwa!</b>");
+    $("body").append(container);
+});
+
+Connichiwa.on("deviceConnected", function(device) {
+    device.append(container, "<b>Some HTML code</b>");
+});
+``` 
 ## Device Stitching
 Connichiwa supports "device stitching", which means determining the relative position of two devices using a cross-device gesture. The documentation for this will be coming soon :-)
