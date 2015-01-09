@@ -1,5 +1,5 @@
 ## Introduction
-So, you have [set up an XCode project](First Steps: Create a Connichiwa Application) and are ready to get to the sweetness of Connichiwa? Alright, let's roll!
+So, you have [[set up an XCode project|First Steps: Prepare Connichiwa]] and are ready to get to the sweetness of Connichiwa? Alright, let's roll!
 
 First, when you press "Run" in XCode, your web application is deployed to your iOS device and started. Great! You can now get remote devices to connect to your app in several ways:
 
