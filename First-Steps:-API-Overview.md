@@ -158,7 +158,8 @@ Connichiwa.onMessage("doRotate", function(message) {
         return;
     }
 
-    $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
+    $("body").css("transform-origin", "0 0");
+    $("body").css("transform", "rotate("+message.angle+"deg)");
     lastRotate[message._source] = Date.now();
 });
 ```
