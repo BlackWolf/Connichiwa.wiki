@@ -41,7 +41,7 @@ Connichiwa.on("deviceDetected", function(device) {
 });
 
 Connichiwa.on("deviceLost", function(device) {
-    $("device-"+device.getIdentifier()).remove();
+    $("#device-"+device.getIdentifier()).remove();
 });
 ```
 
@@ -52,7 +52,7 @@ The distance to detected devices is approximated and accessible through the `CWD
 ```JS
 Connichiwa.on("deviceDistanceChanged", function(device) {
     //Update the device's div to include the current distance
-    $("device-"+device.getIdentifier()).html("<b>"+device.getName()+"</b><br/>"+device.distance+"m");
+    $("#device-"+device.getIdentifier()).html("<b>"+device.getName()+"</b><br/>"+device.distance+"m");
 });
 ```
 
