@@ -115,7 +115,9 @@ Connichiwa.on("deviceConnected", function(device) {
 });
 
 //Setup the message handler
-//Note that the message will only be handled on devices where this file has been loaded on. So if we want remote devices to handle the "doRotate" message, we need to load this file on them (for example by adding it to Connichiwa.autoLoadScripts)
+//Note that the message will only be handled on devices where this file has been loaded on. 
+//If we want remote devices to handle the "doRotate" message, we need to load this file 
+//on them (for example by adding it to Connichiwa.autoLoadScripts)
 Connichiwa.onMessage("doRotate", function(message) {
     $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
 });
