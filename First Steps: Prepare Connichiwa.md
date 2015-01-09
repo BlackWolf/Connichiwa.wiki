@@ -17,6 +17,8 @@ The easiest way to create a Connichiwa application is to use the [template appli
 3. Put everything related to your web application into the `www` folder. To get there, right-click it in XCode and select `Show in Finder`. Every file put into this folder will automatically be detected by XCode and copied to your iOS device.
 4. Deploy the application to an iOS device
 
+That's it. Please note that Connichiwa works like any other webserver, which means that if you put a file `image.jpg` in your `www` folder it will be available to your application under `/image.jpg`. Please note that the folders `/connichiwa` and `/connichiwa-scripts` are reserved and should never be created.
+
 ## Step 2: Start Developing!
 You are ready to create a Connichiwa web application! Check out [[this page|First Steps: Your First Connichiwa Application]] to find out how.
 
