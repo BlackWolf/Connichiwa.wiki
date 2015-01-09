@@ -22,7 +22,9 @@ Connichiwa works like any other webserver: If you put a file `image.jpg` in your
 **Important**: The paths `/connichiwa`, `/connichiwa-scripts` and `/remote` are reserved by Connichiwa and should never be part of your application.
 
 ## Step 2: Start Developing!
-You are ready to create a Connichiwa web application! A first step-by-step example application can be found at [[First Steps: Your First Connichiwa Application]]. If you want to get right into the API, we recommend a look at [[First Steps: API Overview]]. A technical documentation of the API can be found at [[Short API Documentation]].
+You are ready to create a Connichiwa web application! A first step-by-step example application can be found at [[First Steps: Your First Connichiwa Application]]. 
+
+If you want to get right into the API, we recommend a look at [[First Steps: API Overview]]. A technical documentation of the API can be found at [[Short API Documentation]].
 
 -----
 
