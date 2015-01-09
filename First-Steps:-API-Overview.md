@@ -109,16 +109,20 @@ To send message, Connichiwa offers `Connichiwa.send()`, `Connichiwa.broadcast()`
 
 **Example**:
 ```JS
-Connichiwa.on("deviceConnected", function(device) {
-    //Rotate a view on every connected device
-    Connichiwa.send(device, "doRotate", { angle: 90 });
+
+//We will add the file with this code (main.js) to the autoLoadScripts. This
+//is a common pattern where we use a single JavaScript file on the master and
+//all remote devices. 
+
+if (Connichiwa.isMaster()) {
+    Connichiwa.autoLoadScripts = [ "/main.js" ];
+    Connichiwa.on("deviceConnected", function(device) {
+        //Rotate a view on every connected device
+        Connichiwa.send(device, "doRotate", { angle: 90 });
+    });
 });
 
-//Setup the message handler
-//Note that the message will only be handled on devices where this file has 
-//been loaded on. If we want remote devices to handle the "doRotate" message, 
-//we need to load this file on them (for example by adding it to 
-//Connichiwa.autoLoadScripts)
+//Setup the message handler. We do this on all devices (master and remotes)
 Connichiwa.onMessage("doRotate", function(message) {
     $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
 });
