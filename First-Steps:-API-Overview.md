@@ -80,7 +80,7 @@ Connichiwa.on("deviceConnected", function(device) {
 ```
 
 ## Executing JavaScript on remote devices
-Connected devices only gets really useful if you can execute JavaScript on them. Remote devices automatically include the Connichiwa library, so you can use the Connichiwa API in those JavaScripts. There are three ways to execute JS:
+Connected devices only gets really useful if you can execute JavaScript on them. Remote devices automatically include the Connichiwa library, so you can use the Connichiwa API. There are three ways to execute JS:
 
 1. Append a `<script>` tag using `Connichiwa.append()`. `device` is a `CWDevice` object.
     ```JS
