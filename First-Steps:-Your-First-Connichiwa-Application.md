@@ -31,7 +31,7 @@ Connichiwa.on("deviceLost", function(device) {
 });
 ```
 
-`Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events have a single parameter: A `CWDevice` object, see [[First Steps: Quick API Documentation]] for details. 
+`Connichiwa.on()` adds a callback function for the given Connichiwa event. In this case, we add callbacks to the `deviceDetected` and `deviceLost` events. Both events receive an object representing the device (for details see [[First Steps: Quick API Documentation]]).
 
 Detecting devices is great, but we need to connect them to actually do something with them. Easy, we just use `connect()`:
 
