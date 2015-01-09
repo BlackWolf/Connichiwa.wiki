@@ -83,24 +83,31 @@ Connichiwa.on("deviceDistanceChanged", function(device) {
 Alright, let's put everything together: With a few lines, we will create an application that detects and connects nearby devices and creates a log of them. Remote devices will show and live-update their distance to the main device. Devices where the distance cannot be determined will show a replacement message:
 
 ```HTML
-<div id="devicelog"></div>
+<div id="log"></div>
 
 <script>
 Connichiwa.on("deviceDetected", function(device) {
-    $("#devicelog").append(device.getName()+" has been detected!<br/>");
+    $("#log").append(device.getName()+" has been detected!<br/>");
     device.connect();
 });
 
 Connichiwa.on("deviceLost", function(device) {
-    $("#devicelog").append(device.getName()+" was lost!<br/>");
+    $("#log").append(device.getName()+" was lost!<br/>");
 });
 
 Connichiwa.on("deviceDistanceChanged", function(device) {
     if (device.isConnected()) {
-        if (distance === -1) {
-            device.append("Hi, I'm "+device.getName()+" and my distance is unknown :-(");
-        } else {
-            device.append("Hi, I'm "+device.getName()+" and I'm "+device.distance+"m from you.");
+        if (device.distance < 0) {
+            device.append("My distance cannot be measured<br/>");
+        }
+        else if (device.distance < 0.5) { 
+            device.append("I am close!<br/>");
+        }
+        else if (device.distance < 5.0) { 
+            device.append("I am nearby!<br/>");
+        }
+        else { 
+            device.append("I am far away!<br/>");
         }
     }
 });
