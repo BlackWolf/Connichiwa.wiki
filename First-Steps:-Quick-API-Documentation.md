@@ -12,7 +12,7 @@ Setting this to true will make Connichiwa automatically connect any device in ra
 An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
 
 ## Executing JavaScript on remote devices
-For almost any application you will need to execute custom JavaScript on remote devices. There are three ways to do that:
+A remote device only gets really useful if you can execute JavaScript on it. There are three ways to do that:
 
 1. Append a `<script>` tag using `Connichiwa.append()`. `device` is a `CWDevice` object.
     ```JS
