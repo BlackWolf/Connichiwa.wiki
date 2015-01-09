@@ -4,4 +4,6 @@
 
 [[First Steps: Your First Connichiwa Application]]
 
-[[First Steps: Quick API Documentation]]
+[[First Steps: API Overview]]
+
+[[Quick API Documentation]]
