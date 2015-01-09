@@ -121,7 +121,7 @@ To communicate between devices, Connichiwa offers several functions for message 
 **Example**:
 ```JS
 
-//We will add the file with this code (main.js) to the autoLoadScripts. This
+//We will add the file with this code (e.g. main.js) to the autoLoadScripts. This
 //is a common pattern where we use a single JavaScript file on the master and
 //all remote devices. 
 
