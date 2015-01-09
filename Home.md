@@ -1,6 +1,6 @@
 [[What is Connichiwa?]]
 
-[[First Steps: Create a Connichiwa Application]]
+[[First Steps: Prepare Connichiwa]]
 
 [[First Steps: Your First Connichiwa Application]]
 
