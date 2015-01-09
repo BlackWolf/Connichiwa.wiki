@@ -22,7 +22,7 @@ Connichiwa.on("deviceConnected", function(device) {
 });
 ```
 
-Every such callback will receive a single argument of type `CWDevice`. See the [[API Documentation|First Steps: Quick API Documentation]] to learn the details of `CWDevice`.
+Every such callback will receive a single argument of type `CWDevice`. See the [[API Documentation|Short API Documentation]] to learn the details of `CWDevice`.
 
 #### Detection
 When a device running a Connichiwa application (currently iOS or Mac OS X devices) is near your device, it will be detected using Bluetooth and trigger the `deviceDetected` event. When the Connichiwa application is terminated, Bluetooth is switched off or the device moves out of range, it will trigger the `deviceLost` event. 
