@@ -2,7 +2,7 @@
 * [Include the API](#include-the-api)
 * [Detection & Connecting](#detection--connecting)
 * [Executing JavaScript on remote devices](#executing-javascript-on-remote-devices)
-* [Send & Receive Custom Messages](#Send--Receive-Custom-Messages)
+* [Send & Receive Custom Messages](#send--receive-custom-messages)
 
 ## Include the API
 In order to use any Connichwa functions, you need the following in your `<head>`:
