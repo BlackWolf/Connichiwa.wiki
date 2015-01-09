@@ -126,12 +126,15 @@ To communicate between devices, Connichiwa offers several functions for message 
 //all remote devices. 
 
 //This script also makes use of Connichiwa.autoConnect, which will connect any
-//detected device automatically. It is basically a shortcut for:
+//detected device automatically. It is a shortcut for:
 //Connichiwa.on("deviceDetected", function(device) { device.connect(); });
 
 if (Connichiwa.isMaster()) {
     Connichiwa.autoLoadScripts = [ "/main.js" ];
+    Connichiwa.autoConnect = true;
     Connichiwa.on("deviceConnected", function(device) {
+        device.append("<b>I am connected!</b>");
+
         //Rotate a view on every connected device
         Connichiwa.send(device, "doRotate", { angle: 90 });
     });
@@ -139,7 +142,8 @@ if (Connichiwa.isMaster()) {
 
 //Setup the message handler. We do this on all devices (master and remotes)
 Connichiwa.onMessage("doRotate", function(message) {
-    $("body").css("-webkit-transform", "rotate("+message.angle+"deg)");
+    $("body").css("transform-origin", "0 0");
+    $("body").css("transform", "rotate("+message.angle+"deg)");
 });
 ```
 
