@@ -1,6 +1,6 @@
 ## TOC
 * [Include the API](#include-the-api)
-* [Detection & Connecting](#detection--connection)
+* [Detection & Connecting](#detection--connecting)
 
 ## Include the API
 In order to use any Connichwa functions, you need the following in your `<head>`:
