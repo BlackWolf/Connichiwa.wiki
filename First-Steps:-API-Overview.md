@@ -120,7 +120,7 @@ if (Connichiwa.isMaster()) {
         //Rotate a view on every connected device
         Connichiwa.send(device, "doRotate", { angle: 90 });
     });
-});
+}
 
 //Setup the message handler. We do this on all devices (master and remotes)
 Connichiwa.onMessage("doRotate", function(message) {
