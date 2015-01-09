@@ -92,4 +92,4 @@ Connichiwa.on("deviceDistanceChanged", function(device) {
 ```
 
 ## How to go on?
-You just wrote your first Connichiwa-based application and it already handles the most important Connichiwa events and functions. Connichiwa can do more, though. To find out about it, check out [[First Steps: Quick API Documentation]].
+You just wrote your first Connichiwa-based application and it already handles the most important Connichiwa events and functions. A more in-depth API Overview is given at [[First Steps: API Overview]]. To have a technical overview over the API, look at [[Short API Documentation]].
