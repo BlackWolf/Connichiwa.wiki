@@ -10,3 +10,5 @@ To run a Connichiwa-based web application follow our [our instructions](First St
 
 ### Programming with Connichiwa
 When you run your web application as described in [our instructions](First Steps: Create a Connichiwa Application), Connichiwa will provide a JavaScript API that allows you to easily be notified of detected, connected, lost devices and show or update content on them. For getting started, see [[First Steps: Your First Connichiwa Application]].
+
+For an overview of the Connichiwa JavaScript API, have a look at [[First Steps: API Overview]] and the [[Short API Documentation]].
