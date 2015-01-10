@@ -1,5 +1,16 @@
+## TOC
+* [Global](#global)
+* [CWDevice](#cwdevice)
+
 ## Global
 Most of Connichiwa's functions reside in a global `Connichiwa` object.
+
+**TOC**:
+
+* [Events](#events)
+* [Sending & Receiving Messages](#sending--receiving-messages)
+* [Working with remote devices](#working-with-remote-devices)
+* [Misc](#misc)
 
 ### Events
 #####  `Connichiwa.onLoad(callback)`
@@ -186,6 +197,8 @@ Setting this to `true` will make Connichiwa automatically connect any device in 
 
 ##### `Connichiwa.autoLoadScripts` (master only)
 An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
+
+-----
 
 ## `CWDevice`
 A `CWDevice` object represents a device in Connichiwa. This can be any device - the master or a remotely connected device. Each device in Connichiwa is represented by a unique identifier string. `CWDevice` objects are created by Connichiwa when it detects a nearby device, and passed to your application in all device-related events, such as `deviceDetected`, `deviceConnected` and so on (also see `Connichiwa.on()`). Your application needs to remember either the `CWDevice` or the device's unique identifier in order to send messages to a device or update another device's content.
