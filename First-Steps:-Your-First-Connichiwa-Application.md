@@ -18,6 +18,15 @@ To use Connichiwa, you need to have the following in your `<head>`:
 <script src="/connichiwa/connichiwa.min.js"></script>
 ```
 
+## `Connichiwa.onLoad()`
+As a general rule, you should only execute Connichiwa-related code after the `load` event has fired. This ensures that Connichiwa has properly loaded and everything is ready:
+
+```JS
+Connichiwa.onLoad(function() {
+    /* Your code should go here */
+});
+```
+
 ## Detecting & Connecting Other Devices
 Let's start by making our app react to other devices:
 
@@ -25,12 +34,14 @@ Let's start by making our app react to other devices:
 <div id="log"></div>
 
 <script>
-Connichiwa.on("deviceDetected", function(device) {
-    $("#log").append(device.getName()+" has been detected!<br/>");
-});
+Connichiwa.onLoad(function() {
+    Connichiwa.on("deviceDetected", function(device) {
+        $("#log").append(device.getName()+" has been detected!<br/>");
+    });
 
-Connichiwa.on("deviceLost", function(device) {
-    $("#log").append(device.getName()+" was lost!<br/>");
+    Connichiwa.on("deviceLost", function(device) {
+        $("#log").append(device.getName()+" was lost!<br/>");
+    });
 });
 </script>
 ```
@@ -86,30 +97,32 @@ Alright, let's put everything together: With a few lines, we will create an appl
 <div id="log"></div>
 
 <script>
-Connichiwa.on("deviceDetected", function(device) {
-    $("#log").append(device.getName()+" has been detected!<br/>");
-    device.connect();
-});
+Connichiwa.onLoad(function() {
+    Connichiwa.on("deviceDetected", function(device) {
+        $("#log").append(device.getName()+" has been detected!<br/>");
+        device.connect();
+    });
 
-Connichiwa.on("deviceLost", function(device) {
-    $("#log").append(device.getName()+" was lost!<br/>");
-});
+    Connichiwa.on("deviceLost", function(device) {
+        $("#log").append(device.getName()+" was lost!<br/>");
+    });
 
-Connichiwa.on("deviceDistanceChanged", function(device) {
-    if (device.isConnected()) {
-        if (device.distance < 0) {
-            device.append("My distance cannot be measured<br/>");
+    Connichiwa.on("deviceDistanceChanged", function(device) {
+        if (device.isConnected()) {
+            if (device.distance < 0) {
+                device.append("My distance cannot be measured<br/>");
+            }
+            else if (device.distance < 0.5) { 
+                device.append("I am close!<br/>");
+            }
+            else if (device.distance < 5.0) { 
+                device.append("I am nearby!<br/>");
+            }
+            else { 
+                device.append("I am far away!<br/>");
+            }
         }
-        else if (device.distance < 0.5) { 
-            device.append("I am close!<br/>");
-        }
-        else if (device.distance < 5.0) { 
-            device.append("I am nearby!<br/>");
-        }
-        else { 
-            device.append("I am far away!<br/>");
-        }
-    }
+    });
 });
 </script>
 ```
