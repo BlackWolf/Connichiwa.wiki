@@ -214,6 +214,3 @@ Connichiwa.on("deviceConnected", function(device) {
 
 ##### `send(name, message)`
 A shortcut for `Connichiwa.send(device, name, message)` with the `CWDevice` as the first parameter.
-
-## Device Stitching
-Connichiwa supports "device stitching", which means determining the relative position of two devices using a cross-device gesture. The documentation for this will be coming soon :-)
