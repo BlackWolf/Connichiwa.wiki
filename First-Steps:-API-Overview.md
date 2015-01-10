@@ -3,6 +3,7 @@
 * [Detection & Connecting](#detection--connecting)
 * [Executing JavaScript on remote devices](#executing-javascript-on-remote-devices)
 * [Send & Receive Custom Messages](#send--receive-custom-messages)
+* [Device Stitching](#device-stitching)
 
 ## Include the API
 In order to use any Connichwa functions, you need the following in your `<head>`:
@@ -163,3 +164,6 @@ Connichiwa.onMessage("doRotate", function(message) {
     lastRotate[message._source] = Date.now();
 });
 ```
+
+## Device Stitching
+Connichiwa supports "device stitching", which means determining the relative position of two devices using a cross-device gesture. The documentation for this will be coming soon :-)
