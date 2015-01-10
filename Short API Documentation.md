@@ -1,4 +1,5 @@
-## Global Stuff
+## Global
+### Misc
 ##### `Connichiwa.isMaster()`
 `true` if the current device is the master device (where your application is running). `false` if the device is a remotely connected device
 
@@ -6,7 +7,7 @@
 A string representing a 128-bit UUID, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. This is the unique identifier of the current device
 
 ##### `Connichiwa.autoConnect` (master only)  
-Setting this to true will make Connichiwa automatically connect any device in range. 
+Setting this to `true` will make Connichiwa automatically connect any device in range. 
 
 ##### `Connichiwa.autoLoadScripts` (master only)
 An array of paths. Each path should point to a JavaScript file that will be automatically loaded on each connected device.
