@@ -110,7 +110,7 @@ Connected devices only gets really useful if you can execute JavaScript on them.
 ## Send & Receive Custom Messages
 To communicate between devices, Connichiwa offers several functions for message exchange. In general, you can create a message and send it to one or more devices. You can also set up message handlers that execute a callback function when a certain message is received. 
 
-`Connichiwa.send(device, name, message)` is the main way of sending messages. It sends a message to a single device. The `device` is a `CWDevice` or the string "master". `name` is the message name and `message` is an arbitrary object that will be sent to the device.
+`Connichiwa.send(device, name, message)` is the main way of sending messages. It sends a message to a single device. The `device` is a `CWDevice` or the string "master". `name` is the message name and `message` is an arbitrary object that will be sent to the device. Please note that `message` should not contain keys that begin with an underscore `_`, these are reserved by Connichiwa.
 
 `Connichiwa.broadcast(name, message, sendToSelf)` works like `send()`, but sends the message to all other devices. If `sendToSelf` is set to `true`, the message will also be sent to the device from which the message originates.
 
@@ -121,7 +121,7 @@ To communicate between devices, Connichiwa offers several functions for message 
 **Example**:
 ```JS
 
-//We will add the file with this code (e.g. main.js) to the autoLoadScripts. This
+//We will add the file containing this code to the autoLoadScripts. This
 //is a common pattern where we use a single JavaScript file on the master and
 //all remote devices. 
 
@@ -135,8 +135,8 @@ if (Connichiwa.isMaster()) {
     Connichiwa.on("deviceConnected", function(device) {
         device.append("<b>I am connected!</b>");
 
-        //Rotate a view on every connected device
-        Connichiwa.send(device, "doRotate", { angle: 90 });
+        //Rotate the content of every connected device
+        Connichiwa.send(device, "doRotate", { angle: 45 });
     });
 }
 
