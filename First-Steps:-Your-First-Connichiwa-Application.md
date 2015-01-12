@@ -66,7 +66,7 @@ Connichiwa.on("deviceConnected", function(device) {
 });
 ```
 
-Here, we use the device's `append()` method to append a simple text to the `<body>` of each connected device. With these few lines, we have already created an application that detects, connects and displays content on remote devices!
+Here, we use the device's `insert()` method to add a simple text to the `<body>` of each connected device. With these few lines, we have already created an application that detects, connects and displays content on remote devices!
 
 ## Distance Sensing
 Connichiwa approximates the distance to other devices, so let's only show content on closeby devices. When the distance of a remote device changes the `deviceDistanceChanged` is fired:
@@ -75,16 +75,16 @@ Connichiwa approximates the distance to other devices, so let's only show conten
 Connichiwa.on("deviceDistanceChanged", function(device) {
     if (device.isConnected()) {
         if (device.distance < 0) {
-            device.append("My distance cannot be measured<br/>");
+            device.insert("My distance cannot be measured<br/>");
         }
         else if (device.distance < 0.5) { 
-            device.append("I am close!<br/>");
+            device.insert("I am close!<br/>");
         }
         else if (device.distance < 5.0) { 
-            device.append("I am nearby!<br/>");
+            device.insert("I am nearby!<br/>");
         }
         else { 
-            device.append("I am far away!<br/>");
+            device.insert("I am far away!<br/>");
         }
     }
 });
@@ -110,16 +110,16 @@ Connichiwa.onLoad(function() {
     Connichiwa.on("deviceDistanceChanged", function(device) {
         if (device.isConnected()) {
             if (device.distance < 0) {
-                device.append("My distance cannot be measured<br/>");
+                device.insert("My distance cannot be measured<br/>");
             }
             else if (device.distance < 0.5) { 
-                device.append("I am close!<br/>");
+                device.insert("I am close!<br/>");
             }
             else if (device.distance < 5.0) { 
-                device.append("I am nearby!<br/>");
+                device.insert("I am nearby!<br/>");
             }
             else { 
-                device.append("I am far away!<br/>");
+                device.insert("I am far away!<br/>");
             }
         }
     });
