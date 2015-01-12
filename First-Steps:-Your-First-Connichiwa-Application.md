@@ -62,7 +62,7 @@ When a device was successfully connected, the `deviceConnected` event is fired:
 ```JS
 Connichiwa.on("deviceConnected", function(device) {
     $("#log").append(device.getName()+" connected successfully!<br/>");
-    device.append("Hi, I'm "+device.getName()+" and I am now part of your app!");
+    device.insert("Hi, I'm "+device.getName()+" and I am now part of your app!");
 });
 ```
 
