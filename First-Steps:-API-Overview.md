@@ -72,7 +72,7 @@ Connichiwa.on("deviceDetected", function(device) {
 
 Connichiwa.on("deviceConnected", function(device) {
     //We can finally do something with the device, for example show content
-    device.append("<b>Connected!</b>");
+    device.insert("<b>Connected!</b>");
 
     //We can also execute custom JavaScript on the device. The JavaScript 
     //can use the Connichiwa API, which is auto-loaded on remote devices.
@@ -91,9 +91,9 @@ Connichiwa.on("deviceConnected", function(device) {
 ## Executing JavaScript on remote devices
 Connected devices only gets really useful if you can execute JavaScript on them. Remote devices automatically include the Connichiwa library, so you can use the Connichiwa API. There are three ways to execute JS:
 
-1. Append a `<script>` tag using `Connichiwa.append()`. `device` is a `CWDevice` object.
+1. Insert a `<script>` tag using `Connichiwa.insert()`. `device` is a `CWDevice` object.
     ```JS
-    Connichiwa.append(device, "<script>alert('custom javascript on remote devices!');</scr"+"ipt>");
+    Connichiwa.insert(device, "<script>alert('custom javascript on remote devices!');</scr"+"ipt>");
     ```
 
 2. Using `Connichiwa.loadScript` method to load an entire file. `device` is a `CWDevice` object. The callback is optional and is called after the JavaScript was loaded:
@@ -134,7 +134,7 @@ if (Connichiwa.isMaster()) {
     Connichiwa.autoLoadScripts = [ "/main.js" ];
     Connichiwa.autoConnect = true;
     Connichiwa.on("deviceConnected", function(device) {
-        device.append("<b>I am connected!</b>");
+        device.insert("<b>I am connected!</b>");
 
         //Rotate the content of every connected device
         Connichiwa.send(device, "doRotate", { angle: 45 });
