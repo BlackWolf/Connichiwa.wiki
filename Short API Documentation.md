@@ -131,26 +131,26 @@ Connichiwa.onMessage("rotate", function(message) {
 ```
 
 ### Working with remote devices
-##### `Connichiwa.append(device, targetElement, html)`
-Will append the given piece of `html` (or a copy of a given DOM or jQuery object) to the `targetElement` on the `device`.
+##### `Connichiwa.insert(device, targetElement, html)`
+Will insert the given piece of `html` (or a copy of a given DOM or jQuery object) into the `targetElement` on the `device`.
 
 **Arguments**:
 * `device`: The target device where `html` should be inserted. Can be a `CWDevice` object, a device identifier or the string "master".
-* `targetElement`: A CSS selector that represents an existing DOM-element on `device`. `html` will be appended to that element using jQuery's `append()`. This can also be a DOM or jQuery object, in which case a CSS selector with the id of the object will be created. 
-* `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be appended to the device.
+* `targetElement`: A CSS selector that represents an existing DOM-element on `device`. `html` will be added to that element using jQuery's `append()`. This can also be a DOM or jQuery object, in which case a CSS selector with the id of the object will be created. 
+* `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be inserted.
 
 **Example**:
-Append a piece of HTML code to a device's `<body>` tag:
+Insert a piece of HTML code to a device's `<body>` tag:
 ```JS
-Connichiwa.append(device, "body", "<b>Some HTML code</b>");
+Connichiwa.insert(device, "body", "<b>Some HTML code</b>");
 ``` 
 
-Append a copy of an jQuery object to a device's `<body>` tag:
+Insert a copy of an jQuery object to a device's `<body>` tag:
 ```JS
-Connichiwa.append(device, "body", $(infoPanel));
+Connichiwa.insert(device, "body", $(infoPanel));
 ``` 
 
-Append a piece of HTML code to an HTML element with ID "container" on a device. If no such HTML element exists on the remote device, this call will have no effect.
+Insert a piece of HTML code to an HTML element with ID "container" on a device. If no such HTML element exists on the remote device, this call will have no effect.
 ```JS
 var container;
 Connichiwa.onLoad(function() {
@@ -161,7 +161,7 @@ Connichiwa.onLoad(function() {
 });
 
 Connichiwa.on("deviceConnected", function(device) {
-    Connichiwa.append(device, container, "<b>Some HTML code</b>");
+    Connichiwa.insert(device, container, "<b>Some HTML code</b>");
 });
 ``` 
 
@@ -225,13 +225,13 @@ Returns `true` if the device is in Bluetooth range and detected and `false` if t
 Returns `true` if a call to `connect()` will have an effect on this device. This returns `false` if the device is not nearby or already connected.
 
 ##### `isConnected()`
-Returns `true` if the device is connected and can be used by the application. Calls such as `append()` or `loadScript()` will have no effect as long as the device is not connected.
+Returns `true` if the device is connected and can be used by the application. Calls such as `insert()` or `loadScript()` will have no effect as long as the device is not connected.
 
 ##### `connect()` (master only)
 The master device can connect a device by calling this method. If the device is already connected this method will have no effect.
 
-##### `append(targetElement, html)`
-Shortcut for `Connichiwa.append(device, targetElement, html)` with this `CWDevice` as the first argument. Will append HTML code to an element on the device.
+##### `insert(targetElement, html)`
+Shortcut for `Connichiwa.insert(device, targetElement, html)` with this `CWDevice` as the first argument. Will insert HTML code to an element on the device.
 
 ##### `loadScript(url, callback)`
 Shortcut for `Connichiwa.loadScript(device, url, callback)` with this `CWDevice` as the first argument. Will load a JavaScript file on the device.
