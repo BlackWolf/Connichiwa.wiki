@@ -5,7 +5,6 @@ When building, XCode will run a number of scripts that put everything into place
 
 * [NodeJS](http://nodejs.org)
 * [minifyjs](https://github.com/clarkf/minifyjs) (Install via `npm install -g minifyjs`)
-* 
 
 ### Build the Connichiwa Framework
 1. Download Connichiwa from the [Project Page](https://github.com/BlackWolf/Connichiwa) or clone it and all submodules:
