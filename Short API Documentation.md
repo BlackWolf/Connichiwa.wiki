@@ -136,7 +136,7 @@ Will insert the given piece of `html` (or a copy of a given DOM or jQuery object
 
 **Arguments**:
 * `device`: The target device where `html` should be inserted. Can be a `CWDevice` object, a device identifier or the string "master".
-* `targetElement`: A CSS selector that represents an existing DOM-element on `device`. `html` will be added to that element using jQuery's `append()`. This can also be a DOM or jQuery object, in which case a CSS selector with the id of the object will be created. 
+* `targetElement`: A CSS selector that represents an existing DOM-element on `device`. `html` will be added to that element using jQuery's `.append()`. This can also be a DOM or jQuery object, in which case a CSS selector with the id of the object will be created. 
 * `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be inserted.
 
 **Example**:
@@ -162,6 +162,45 @@ Connichiwa.onLoad(function() {
 
 Connichiwa.on("deviceConnected", function(device) {
     Connichiwa.insert(device, container, "<b>Some HTML code</b>");
+});
+``` 
+
+##### `Connichiwa.replaceContent(device, targetElement, html)`
+Will replace the contents of the `targetElement` with `html` on the `device`.
+
+**Arguments**:
+* `device`: The target device. Can be a `CWDevice` object, a device identifier or the string "master".
+* `targetElement`: A CSS selector that represents an existing DOM-element on `device`. `html` will replace the content of that element using jQuery's `.html()`. This can also be a DOM or jQuery object, in which case a CSS selector with the id of the object will be created. 
+* `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be the new content of `targetElement`.
+
+**Example**:
+Replace the content of all `<p>` elements on a device:
+```JS
+Connichiwa.replaceContent(device, "p", "<b>Some HTML code</b>");
+``` 
+
+Replace the content of all `<p>` elements with class `remote`:
+```JS
+Connichiwa.replaceContent(device, "p.remote", "<b>Some HTML code</b>");
+``` 
+
+Replace the entire `<body>` tag on a device: 
+```JS
+Connichiwa.replaceContent(device, "body", "<b>Some HTML code</b>");
+``` 
+
+Replace the HTML element with ID "container" on a device. If no such HTML element exists on the remote device, this call will have no effect.
+```JS
+var container;
+Connichiwa.onLoad(function() {
+    container = $("<div></div>");
+    container.attr("id", "container");
+    container.html("<b>Welcome to Connichiwa!</b>");
+    $("body").append(container);
+});
+
+Connichiwa.on("deviceConnected", function(device) {
+    Connichiwa.replaceContent(device, container, "<b>Some HTML code</b>");
 });
 ``` 
 
