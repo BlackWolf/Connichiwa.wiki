@@ -1,5 +1,12 @@
 If you want more control you can build the framework by yourself. This allows you to make changes to the framework's source code. This way, you can also include the framework into your project so that an update of the framework is automatically reflected in your project.
 
+### Prerequisites
+When building, XCode will run a number of scripts that put everything into place. These scripts require the following things to be installed:
+
+* [NodeJS](http://nodejs.org)
+* [minifyjs](https://github.com/clarkf/minifyjs) (Install via `npm install -g minifyjs`)
+* 
+
 ### Build the Connichiwa Framework
 1. Download Connichiwa from the [Project Page](https://github.com/BlackWolf/Connichiwa) or clone it and all submodules:
 
