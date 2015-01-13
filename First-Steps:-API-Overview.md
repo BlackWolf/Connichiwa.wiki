@@ -9,8 +9,8 @@
 In order to use any Connichwa functions, you need the following in your `<head>`:
 
 ```HTML
-<script src="/connichiwa-scripts/gyro.min.js"></script>
-<script src="/connichiwa-scripts/jquery.js"></script> <!-- You can also use your own jQuery -->
+<script src="/connichiwa/scripts/gyro.min.js"></script>
+<script src="/connichiwa/scripts/jquery.js"></script> <!-- You can also use your own jQuery -->
 <script src="/connichiwa/connichiwa.min.js"></script>
 ```
 
