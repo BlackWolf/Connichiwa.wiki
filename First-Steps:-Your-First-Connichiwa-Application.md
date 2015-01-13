@@ -13,8 +13,8 @@ Now you know how to get other devices to connect to your app. Now let's finally 
 To use Connichiwa, you need to have the following in your `<head>`:
 
 ```HTML
-<script src="/connichiwa-scripts/gyro.min.js"></script>
-<script src="/connichiwa-scripts/jquery.js"></script> <!-- You can also use your own jQuery -->
+<script src="/connichiwa/scripts/gyro.min.js"></script>
+<script src="/connichiwa/scripts/jquery.js"></script> <!-- You can also use your own jQuery -->
 <script src="/connichiwa/connichiwa.min.js"></script>
 ```
 
