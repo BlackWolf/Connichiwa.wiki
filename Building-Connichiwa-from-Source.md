@@ -63,4 +63,4 @@ Then, finally, launch your Connichiwa application:
     [self.webApp launchWithDocumentRoot:documentRoot onWebview:self.webView];
 
 ### Create a web application
-You are ready to create a Connichiwa web application! Check out [this page](First Steps: Your First Connichiwa Application) to find out how.
+You are ready to create a Connichiwa web application! Check out [[this page|First Steps: Your First Connichiwa Application]] to find out how.
