@@ -140,6 +140,7 @@ Will insert the given piece of `html` (or a copy of a given DOM or jQuery object
 * `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be inserted.
 
 **Example**:
+
 Insert a piece of HTML code to a device's `<body>` tag:
 ```JS
 Connichiwa.insert(device, "body", "<b>Some HTML code</b>");
@@ -204,6 +205,21 @@ Connichiwa.on("deviceConnected", function(device) {
     Connichiwa.replaceContent(device, container, "<b>Some HTML code</b>");
 });
 ``` 
+
+##### `Connichiwa.replace(device, targetElement, html)`
+Will replace the `targetElement` with `html` on the `device`. The difference between this method and `replaceContent()` is that this method will replace the entire element (including its content), while `replaceContent()` only replaces the content but leaves the element intact.
+
+**Arguments**:
+* `device`: The target device. Can be a `CWDevice` object, a device identifier or the string "master".
+* `targetElement`: A CSS selector that represents an existing DOM-element on `device`. `html` will replace this element using jQuery's `.replaceWith()`. This can also be a DOM or jQuery object, in which case a CSS selector with the id of the object will be created. 
+* `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be the new content of `targetElement`.
+
+**Example**:
+
+Replace a `<div>` elements with ID `first` with a `<div>` element with class `second`. The content of the element (if it has any) will be lost: 
+```JS
+Connichiwa.replace(device, "div#first", "<div class='second'></div>");
+```
 
 ##### `Connichiwa.loadScript(device, url, callback)`
 Loads the JavaScript file at `url` on `device`. The optional `callback` is executed after the script has been loaded.
