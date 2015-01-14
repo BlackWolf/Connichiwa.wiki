@@ -174,6 +174,7 @@ Will replace the contents of the `targetElement` with `html` on the `device`.
 * `html`: Can be either a string representing HTML code, a DOM object or a jQuery object. The latter two will be cloned and converted to HTML. The HTML code represented by this will be the new content of `targetElement`.
 
 **Example**:
+
 Replace the content of all `<p>` elements on a device:
 ```JS
 Connichiwa.replaceContent(device, "p", "<b>Some HTML code</b>");
